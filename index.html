@@ -1,27 +1,69 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css"/>
-    <title>Simon says</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css"/>
+  <title>Simon Says</title>
 </head>
 <body>
-    <h1> Simon Says Game</h1>
-    <h2>Press any key to start the game</h2>
-    <p> Highest score : 0</p>
-    <div class="boxes">
-        <div class="set1">
-            <div class="btn red" type="button" id="red"><b></b></div>
-            <div class="btn yellow" type="button" id="yellow"><b></b></div>
-        </div>
-        <div class="set2">
-            <div class="btn green" type="button" id="green"><b></b></div>
-            <div class="btn blue" type="button" id="blue"><b></b></div>
-        </div>
-    </div>
-    
+  <h1>Simon Says Game</h1>
+  <h2>Press any key to start the game</h2>
+  <p>Highest score : 0</p>
 
-    <script src="app.js"></script>
+  <div class="boxes">
+    <div class="set1">
+      <div class="btn red" type="button" id="red"><b></b></div>
+      <div class="btn yellow" type="button" id="yellow"><b></b></div>
+    </div>
+    <div class="set2">
+      <div class="btn green" type="button" id="green"><b></b></div>
+      <div class="btn blue" type="button" id="blue"><b></b></div>
+    </div>
+  </div>
+
+  <div class="help">
+        <!-- Help button -->
+        <button class="help-btn" id="helpBtn"><h2>Don't know how to play? Click here</h2></button>
+
+        <!-- Modal -->
+        <div class="modal" id="rulesModal">
+            <div class="modal-content">
+            <span class="close-btn" id="closeBtn">&times;</span>
+            <h2>How to Play Simon Says</h2>
+            <ul>
+                <li>Press any key to start the game.</li>
+                <li>Watch the sequence of colors that light up.</li>
+                <li>Repeat the sequence by clicking the buttons in the same order.</li>
+                <li>Each round adds one more color to the sequence.</li>
+                <li>If you click the wrong color, the game ends.</li>
+                <li>Try to beat your highest score!</li>
+            </ul>
+            </div>
+        </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // Modal functionality
+    const helpBtn = document.getElementById("helpBtn");
+    const rulesModal = document.getElementById("rulesModal");
+    const closeBtn = document.getElementById("closeBtn");
+
+    helpBtn.addEventListener("click", () => {
+      rulesModal.style.display = "flex";
+    });
+
+    closeBtn.addEventListener("click", () => {
+      rulesModal.style.display = "none";
+    });
+
+    // Close modal if user clicks outside content
+    window.addEventListener("click", (e) => {
+      if (e.target === rulesModal) {
+        rulesModal.style.display = "none";
+      }
+    });
+  </script>
 </body>
 </html>
