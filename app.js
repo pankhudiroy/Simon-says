@@ -91,3 +91,23 @@ let allBtns = document.querySelectorAll(".btn");
 for (let btn of allBtns) {
   btn.addEventListener("click", btnPress);
 }
+
+ // Modal functionality
+    const helpBtn = document.getElementById("helpBtn");
+    const rulesModal = document.getElementById("rulesModal");
+    const closeBtn = document.getElementById("closeBtn");
+
+    helpBtn.addEventListener("click", () => {
+      rulesModal.style.display = "flex";
+    });
+
+    closeBtn.addEventListener("click", () => {
+      rulesModal.style.display = "none";
+    });
+
+    // Close modal if user clicks outside content
+    window.addEventListener("click", (e) => {
+      if (e.target === rulesModal) {
+        rulesModal.style.display = "none";
+      }
+    });
